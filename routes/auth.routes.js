@@ -1,20 +1,23 @@
-// routes/auth.routes.js
+/**
+ * Rutas de autenticación
+ * Maneja las rutas para registro, login y restablecimiento de contraseñas
+ */
 import express from 'express';
 import { 
   registerUser, 
   loginUser, 
   requestPasswordReset, 
   validateResetToken, 
-  resetPassword 
+  resetPassword,
 } from '../controllers/auth.controller.js';
 
 const router = express.Router();
 
-// Rutas existentes
+// Rutas de autenticación básica
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 
-// Nuevas rutas para restablecimiento de contraseña
+// Rutas para restablecimiento de contraseña
 router.post('/request-password-reset', requestPasswordReset);
 router.get('/validate-reset-token/:token', validateResetToken);
 router.post('/reset-password', resetPassword);
